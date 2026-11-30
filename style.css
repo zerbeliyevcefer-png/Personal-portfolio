@@ -340,46 +340,31 @@ h1 span,
   box-shadow: 0 28px 70px rgb(52 73 125 / 14%);
 }
 
-.portrait-placeholder::before,
-.portrait-placeholder::after {
+.portrait-image {
   position: absolute;
-  width: 150%;
-  height: 1px;
-  background: rgb(84 120 203 / 13%);
-  content: "";
-  transform: rotate(-42deg);
-}
-
-.portrait-placeholder::after {
-  transform: rotate(42deg);
-}
-
-.portrait-initials {
-  position: relative;
   z-index: 1;
-  margin-top: 1rem;
-  color: rgb(61 84 139 / 74%);
-  font-size: clamp(3rem, 7vw, 5rem);
-  font-weight: 750;
-  letter-spacing: -0.08em;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .portrait-symbol {
   position: absolute;
+  z-index: 2;
   top: 14%;
   right: 12%;
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid rgb(84 120 203 / 18%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 88%);
   color: rgb(84 120 203 / 60%);
   font-family: Georgia, serif;
-  font-size: 2rem;
-}
-
-.portrait-caption {
-  position: absolute;
-  bottom: 1.35rem;
-  color: #63759f;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-size: 1.25rem;
 }
 
 .orbit {
@@ -467,14 +452,6 @@ h1 span,
   pointer-events: none;
 }
 
-.about-layout {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: start;
-  gap: clamp(2.5rem, 7vw, 6rem);
-}
-
 .about-intro {
   padding-top: 0.4rem;
 }
@@ -483,116 +460,40 @@ h1 span,
   margin-bottom: 1rem;
 }
 
-.about-intro h2 {
-  margin-bottom: 1.25rem;
-  font-size: clamp(2.1rem, 4vw, 3.2rem);
-  letter-spacing: -0.06em;
+.about-content {
+  max-width: 900px;
 }
 
-.about-lead {
-  margin: 0 0 1rem;
-  color: var(--ink);
-  font-size: 1.12rem;
-  font-weight: 600;
-  line-height: 1.55;
-}
-
-.about-description {
-  margin: 0;
-  color: var(--muted);
-}
-
-.about-equation {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  margin: 1.7rem 0 0;
-  padding: 0.55rem 0.8rem;
-  border: 1px solid rgb(84 120 203 / 16%);
-  border-radius: 6px;
-  background: rgb(246 247 251 / 82%);
-  color: #53699f;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.92rem;
-  font-style: italic;
-}
-
-.about-equation span {
-  color: var(--accent);
-  font-size: 1.15rem;
-  font-style: normal;
-}
-
-.about-timeline {
-  display: grid;
-  gap: 0.9rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about-card {
+.about-biography {
   position: relative;
-  display: grid;
-  grid-template-columns: 2.6rem minmax(0, 1fr);
-  gap: 1rem;
-  padding: 1.3rem 1.4rem;
+  overflow: hidden;
+  padding: clamp(1.35rem, 4vw, 2.25rem);
   border: 1px solid var(--line);
   border-radius: 9px;
+  border-left: 3px solid var(--accent);
   background: rgb(255 255 255 / 92%);
-  box-shadow: 0 8px 22px rgb(38 52 73 / 3%);
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  box-shadow: 0 10px 30px rgb(38 52 73 / 5%);
 }
 
-.about-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgb(38 52 73 / 7%);
+.about-biography::after {
+  position: absolute;
+  right: 1.2rem;
+  bottom: -1.7rem;
+  color: rgb(84 120 203 / 7%);
+  content: "∑";
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 8rem;
+  line-height: 1;
+  pointer-events: none;
 }
 
-.about-number {
-  display: grid;
-  width: 2.35rem;
-  height: 2.35rem;
-  place-items: center;
-  border: 1px solid rgb(84 120 203 / 22%);
-  border-radius: 50%;
-  background: #f5f7fc;
-  color: var(--accent);
-  font-size: 0.7rem;
-  font-weight: 750;
-  letter-spacing: 0.04em;
-}
-
-.about-card-kicker {
-  margin: 0 0 0.35rem;
-  color: var(--accent);
-  font-size: 0.67rem;
-  font-weight: 750;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.about-card h3 {
-  margin: 0 1.8rem 0.45rem 0;
-  font-size: 1rem;
-  letter-spacing: -0.02em;
-}
-
-.about-card p:last-child {
+.about-biography p {
+  position: relative;
+  z-index: 1;
   margin: 0;
   color: var(--muted);
-  font-size: 0.87rem;
-  line-height: 1.6;
-}
-
-.about-card-symbol {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.3rem;
-  color: rgb(84 120 203 / 28%);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.15rem;
-  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.85;
 }
 
 .section h2 {
@@ -774,15 +675,6 @@ h1 span,
 
   .section {
     padding-block: 4rem;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .about-card {
-    padding: 1.15rem;
   }
 
   .project-grid {
