@@ -2222,3 +2222,34 @@ h1 span,
     animation: none;
   }
 }
+
+.social-links .fa-github {
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.footer-inner .footer-github-link {
+  display: grid;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgb(84 120 203 / 24%);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 82%);
+  color: var(--accent-dark);
+  font-size: 1rem;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.footer-inner .footer-github-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--math-teal);
+  background: var(--math-teal);
+  color: #fff;
+}
