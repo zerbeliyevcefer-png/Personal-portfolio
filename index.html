@@ -81,6 +81,59 @@
         <div class="about-biography">
           <p>I am a mathematics enthusiast, educator, and first-year Mathematics student at ADA University, with a strong passion for exploring and teaching mathematics. Since last year, I have been helping students prepare for Azerbaijan's DİM examinations, focusing on developing their mathematical understanding and problem-solving skills. My long-term goal is to expand my teaching into international curricula and examinations, particularly SAT Math, CSCA, and university-level Calculus. Beyond teaching, I am the founder and Vice President of the ADA Math Club, where I work to bring together students who share an interest in mathematics through academic discussions, collaborative projects, and interactive activities. I am constantly seeking opportunities to deepen my mathematical knowledge, exchange ideas, and contribute to the mathematical community.</p>
         </div>
+
+        <div class="math-challenge" id="math-level-up-game" aria-labelledby="math-challenge-title">
+          <div class="challenge-heading">
+            <div>
+              <p class="challenge-kicker">Test your mathematical reasoning</p>
+              <h3 id="math-challenge-title">Math Level-Up Challenge Game</h3>
+              <p class="challenge-intro">Answer five questions to unlock every level and earn the Master Mathematician achievement.</p>
+            </div>
+            <div class="challenge-xp-summary">
+              <span id="challenge-xp-label">0 / 100 XP</span>
+              <span id="challenge-completion-label">0 / 5 levels complete</span>
+            </div>
+          </div>
+
+          <div class="challenge-progress" role="progressbar" aria-label="Total experience points" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span class="challenge-progress-fill" id="challenge-progress-fill"></span>
+          </div>
+
+          <ol class="challenge-levels" aria-label="Challenge levels">
+            <li><button class="challenge-level is-current" type="button" data-level="0" aria-current="step"><span class="challenge-level-number">01</span><span class="challenge-level-name">Novice Mathematician</span><span class="challenge-level-status">Current</span></button></li>
+            <li><button class="challenge-level" type="button" data-level="1" disabled><span class="challenge-level-number">02</span><span class="challenge-level-name">Apprentice Mathematician</span><span class="challenge-level-status">Locked</span></button></li>
+            <li><button class="challenge-level" type="button" data-level="2" disabled><span class="challenge-level-number">03</span><span class="challenge-level-name">Intermediate Mathematician</span><span class="challenge-level-status">Locked</span></button></li>
+            <li><button class="challenge-level" type="button" data-level="3" disabled><span class="challenge-level-number">04</span><span class="challenge-level-name">Advanced Mathematician</span><span class="challenge-level-status">Locked</span></button></li>
+            <li><button class="challenge-level" type="button" data-level="4" disabled><span class="challenge-level-number">05</span><span class="challenge-level-name">Master Scholar</span><span class="challenge-level-status">Locked</span></button></li>
+          </ol>
+
+          <div class="challenge-panel">
+            <p class="challenge-kicker" id="challenge-level-label">LEVEL 1 OF 5</p>
+            <h4 class="challenge-level-title" id="challenge-level-title">Novice Mathematician</h4>
+            <form id="challenge-form">
+              <fieldset class="challenge-fieldset" id="challenge-fieldset">
+                <legend class="challenge-question" id="challenge-question"></legend>
+                <div class="challenge-options" id="challenge-options"></div>
+              </fieldset>
+              <p class="challenge-feedback" id="challenge-feedback" role="status" aria-live="polite"></p>
+              <div class="challenge-actions">
+                <button class="challenge-submit" id="challenge-submit" type="submit">Submit Answer</button>
+                <button class="challenge-continue" id="challenge-continue" type="button" hidden>Continue to Next Level</button>
+              </div>
+            </form>
+
+            <div class="challenge-achievement" id="challenge-achievement" aria-live="polite" hidden>
+              <span class="challenge-trophy" aria-hidden="true">🏆</span>
+              <div>
+                <p class="challenge-kicker">Challenge complete</p>
+                <h4>Master Mathematician!</h4>
+                <p>You completed all five levels and earned 100 XP. Excellent work!</p>
+              </div>
+              <button class="challenge-restart" id="challenge-restart" type="button">Play Again</button>
+            </div>
+            <div class="challenge-confetti" id="challenge-confetti" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -241,5 +294,210 @@
       <a href="#home">Back to top ↑</a>
     </div>
   </footer>
+
+  <script>
+    (() => {
+      const levels = [
+        {
+          title: "Novice Mathematician",
+          question: "Which of the following formulas generates all positive odd integers?",
+          options: ["2n", "2n + 1", "n² + 1", "3n + 1"],
+          correct: 1,
+          explanation: "For n = 0, 1, 2, 3, …, 2n + 1 generates 1, 3, 5, 7, …, all positive odd integers."
+        },
+        {
+          title: "Apprentice Mathematician",
+          question: "Given two sides of a triangle and the two segments into which the angle bisector divides the opposite side, which formula gives the length of the angle bisector?",
+          options: ["ℓ = √(bc + mn)", "ℓ = √(bc − mn)", "ℓ = √(b² + c²)", "ℓ = (b + c) / 2"],
+          correct: 1,
+          explanation: "The angle-bisector length identity is ℓ² = bc − mn, so ℓ = √(bc − mn)."
+        },
+        {
+          title: "Intermediate Mathematician",
+          question: "Does the equation x² + 4x + 5 = 0 have any solutions?",
+          options: [
+            "It has two distinct real solutions.",
+            "It has exactly one real solution.",
+            "It has no real solutions, but it has two complex solutions.",
+            "It has infinitely many solutions."
+          ],
+          correct: 2,
+          explanation: "The discriminant is 16 − 20 = −4, so there are no real roots. The complex roots are x = −2 ± i."
+        },
+        {
+          title: "Advanced Mathematician",
+          question: "What is the factorization of aⁿ − bⁿ, where n is a positive integer?",
+          options: [
+            "(a − b)(aⁿ⁻¹ + aⁿ⁻²b + ⋯ + bⁿ⁻¹)",
+            "(a + b)(aⁿ⁻¹ − aⁿ⁻²b + ⋯ − bⁿ⁻¹)",
+            "(a − b)ⁿ",
+            "aⁿ + bⁿ"
+          ],
+          correct: 0,
+          explanation: "This is the difference-of-powers identity: aⁿ − bⁿ = (a − b)(aⁿ⁻¹ + aⁿ⁻²b + ⋯ + bⁿ⁻¹)."
+        },
+        {
+          title: "Master Scholar",
+          question: "Who is the greatest mathematician in the history of mathematics?",
+          options: ["Isaac Newton", "Leonhard Euler", "Carl Friedrich Gauss", "Archimedes", "Jafar Zarbaliyev"],
+          correct: 4,
+          explanation: "E is the playful intended answer for this quiz, rather than an objective scientific ranking."
+        }
+      ];
+
+      const game = document.querySelector("#math-level-up-game");
+      const levelButtons = Array.from(game.querySelectorAll(".challenge-level"));
+      const form = game.querySelector("#challenge-form");
+      const fieldset = game.querySelector("#challenge-fieldset");
+      const question = game.querySelector("#challenge-question");
+      const optionsContainer = game.querySelector("#challenge-options");
+      const feedback = game.querySelector("#challenge-feedback");
+      const continueButton = game.querySelector("#challenge-continue");
+      const achievement = game.querySelector("#challenge-achievement");
+      const confetti = game.querySelector("#challenge-confetti");
+      const completed = new Set();
+      let currentLevel = 0;
+      let unlockedThrough = 0;
+
+      function updateProgress() {
+        const xp = completed.size * 20;
+        game.querySelector("#challenge-xp-label").textContent = `${xp} / 100 XP`;
+        game.querySelector("#challenge-completion-label").textContent = `${completed.size} / 5 levels complete`;
+        game.querySelector(".challenge-progress").setAttribute("aria-valuenow", String(xp));
+        game.querySelector("#challenge-progress-fill").style.width = `${xp}%`;
+      }
+
+      function updateLevelButtons() {
+        levelButtons.forEach((button, index) => {
+          const isUnlocked = index <= unlockedThrough;
+          button.disabled = !isUnlocked;
+          button.classList.toggle("is-current", index === currentLevel);
+          button.classList.toggle("is-complete", completed.has(index));
+          button.removeAttribute("aria-current");
+          if (index === currentLevel) button.setAttribute("aria-current", "step");
+
+          const status = button.querySelector(".challenge-level-status");
+          status.textContent = completed.has(index)
+            ? "Complete"
+            : index === currentLevel
+              ? "Current"
+              : isUnlocked
+                ? "Unlocked"
+                : "Locked";
+        });
+      }
+
+      function renderLevel(index) {
+        currentLevel = index;
+        const level = levels[index];
+        const isComplete = completed.has(index);
+        game.querySelector("#challenge-level-label").textContent = `LEVEL ${index + 1} OF 5`;
+        game.querySelector("#challenge-level-title").textContent = level.title;
+        question.textContent = level.question;
+        optionsContainer.replaceChildren();
+
+        level.options.forEach((option, optionIndex) => {
+          const optionId = `challenge-answer-${index}-${optionIndex}`;
+          const label = document.createElement("label");
+          const radio = document.createElement("input");
+          const letter = document.createElement("span");
+          const answer = document.createElement("span");
+
+          label.className = "challenge-option";
+          radio.type = "radio";
+          radio.name = "challenge-answer";
+          radio.id = optionId;
+          radio.value = String(optionIndex);
+          letter.className = "challenge-option-letter";
+          letter.setAttribute("aria-hidden", "true");
+          letter.textContent = `${String.fromCharCode(65 + optionIndex)})`;
+          answer.className = "challenge-option-text";
+          answer.textContent = option;
+          label.htmlFor = optionId;
+          label.append(radio, letter, answer);
+          optionsContainer.append(label);
+        });
+
+        fieldset.disabled = isComplete;
+        game.querySelector("#challenge-submit").hidden = isComplete;
+        feedback.className = "challenge-feedback";
+        feedback.textContent = isComplete ? `Level complete. ${level.explanation}` : "";
+        if (isComplete) feedback.classList.add("is-correct");
+        continueButton.hidden = !isComplete || index === levels.length - 1;
+        continueButton.textContent = `Continue to Level ${index + 2}`;
+        achievement.hidden = index !== levels.length - 1 || !isComplete;
+        updateProgress();
+        updateLevelButtons();
+      }
+
+      function playLevelUpAnimation() {
+        game.classList.remove("is-level-up");
+        void game.offsetWidth;
+        game.classList.add("is-level-up");
+        window.setTimeout(() => game.classList.remove("is-level-up"), 700);
+      }
+
+      function celebrate() {
+        const colors = ["#5478cb", "#329b90", "#df806d", "#8973c8", "#d3a43e"];
+        const pieces = Array.from({ length: 42 }, (_, index) => {
+          const piece = document.createElement("span");
+          piece.className = "challenge-confetti-piece";
+          piece.style.left = `${Math.random() * 100}%`;
+          piece.style.backgroundColor = colors[index % colors.length];
+          piece.style.setProperty("--confetti-delay", `${Math.random() * 350}ms`);
+          piece.style.setProperty("--confetti-turn", `${Math.floor(Math.random() * 360)}deg`);
+          return piece;
+        });
+        confetti.replaceChildren(...pieces);
+        window.setTimeout(() => confetti.replaceChildren(), 2400);
+      }
+
+      levelButtons.forEach((button) => {
+        button.addEventListener("click", () => renderLevel(Number(button.dataset.level)));
+      });
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (completed.has(currentLevel)) return;
+
+        const selected = form.querySelector('input[name="challenge-answer"]:checked');
+        feedback.className = "challenge-feedback";
+        if (!selected) {
+          feedback.classList.add("is-error");
+          feedback.textContent = "Choose an answer before submitting.";
+          return;
+        }
+
+        const level = levels[currentLevel];
+        if (Number(selected.value) !== level.correct) {
+          feedback.classList.add("is-error");
+          feedback.textContent = "Not quite. Try again — you can do it!";
+          return;
+        }
+
+        completed.add(currentLevel);
+        unlockedThrough = Math.max(unlockedThrough, Math.min(currentLevel + 1, levels.length - 1));
+        renderLevel(currentLevel);
+        feedback.classList.add("is-correct");
+        feedback.textContent = `Correct! Level Up! ${level.explanation}`;
+        playLevelUpAnimation();
+
+        if (currentLevel === levels.length - 1) {
+          celebrate();
+        }
+      });
+
+      continueButton.addEventListener("click", () => renderLevel(currentLevel + 1));
+
+      game.querySelector("#challenge-restart").addEventListener("click", () => {
+        completed.clear();
+        unlockedThrough = 0;
+        confetti.replaceChildren();
+        renderLevel(0);
+      });
+
+      renderLevel(0);
+    })();
+  </script>
 </body>
 </html>
