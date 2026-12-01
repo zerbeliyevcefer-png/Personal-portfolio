@@ -2442,3 +2442,14 @@ Ran Playwright code
 Completed with input: await page.reload();return await page.locator('.project-button').evaluateAll(links=>links.map(link=>({text:link.innerText.trim(),href:link.href,target:link.target,rel:link.rel,className:link.className,ariaLabel:link.getAttribute('aria-label')})));
 
 Updated all three “View Project” links in [index.html](</D:/personal portfolio/index.html>) to open their corresponding YouTube videos in a new tab. Each is a full anchor with `target="_blank"`, `rel="noopener noreferrer"`, and the existing button styling. Verified all three destinations and attributes in the browser; `git diff --check` passes.
+social media links in the Home section (and footer) of `index.html` with my official links:
+
+1. Update the `href` attributes for all social icons as follows:
+   - GitHub icon: `href="[BURAYA_GITHUB_PROFIL_VƏ YA_REPO_LINKINI_YAZIN]"`
+   - Instagram icon: `href="[BURAYA_INSTAGRAM_LINKINI_YAZIN]"`
+   - Facebook icon: [If you have Facebook, set `href="URL"`. If NOT, remove the Facebook `<a>` tag completely].
+   - TikTok icon: [If you have TikTok, set `href="URL"`. If NOT, remove the TikTok `<a>` tag completely].
+
+2. Ensure every active social icon link includes `target="_blank"` and `rel="noopener noreferrer"` so that clicking them opens the link in a new tab without leaving the portfolio.
+3. Clean up any remaining placeholder social icons that do not point to active profiles.
+Updated index.html: GitHub icons now link to your profile, Instagram remains linked to your existing profile, and the Facebook/TikTok placeholders are removed. Active social links open in a new tab securely.
